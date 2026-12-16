@@ -1,4 +1,4 @@
-﻿import 'package:dio/dio.dart';
+import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hive/hive.dart';
 import '../models/announcement.dart';
@@ -42,9 +42,9 @@ class ApiService {
 
   void _init() {
     _dio = Dio(BaseOptions(
-      baseUrl: "http://127.0.0.1:8000/api/v1",
-      connectTimeout: const Duration(seconds: 10),
-      receiveTimeout: const Duration(seconds: 10),
+      baseUrl: "https://campusconnect-api-1-5s9q.onrender.com/api/v1",
+      connectTimeout: const Duration(seconds: 60),
+      receiveTimeout: const Duration(seconds: 60),
       headers: {
         "Accept": "application/json",
         "Content-Type": "application/json",
