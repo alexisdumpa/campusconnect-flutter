@@ -1,8 +1,9 @@
 FROM ghcr.io/cirruslabs/flutter:stable AS build
 WORKDIR /app
 COPY . .
-RUN flutter pub get && flutter build web --release
+RUN flutter pub get
+RUN flutter build web --release --pwa-strategy=none
 
-FROM caddy:2-alpine
-COPY --from=build /app/build/web /srv
-CMD ["sh", "-c", "caddy file-server --root /srv --listen :${PORT:-8080}"]
+FROM nginx:alpine
+COPY --from=build /app/build/web /usr/share/nginx/html
+COPY nginx.conf /etc/nginx/templates/default.conf.template
